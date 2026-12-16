@@ -9,10 +9,10 @@ Separate employee, administrator, application, and deployment identities around 
 Use workload identity for service access and scoped, temporary administration. Separate authentication from authorization.
 
 ## Current evidence
-Key Vault allow → deny → restore is recorded. Bastion SSH and a login during a one-hour JIT window were demonstrated. JIT expiry and audit closure remain pending.
+Key Vault allow → deny → restore is recorded. [Bastion and JIT](sc-500-03/README.md) passed the fresh connection test on December 16, 2026. Azure recorded the request, Linux recorded successful logins during the window, and a new connection failed after expiry while the VM was running.
 
 ## Next implementation
-Verify fresh access is blocked after JIT expiry while the VM is running; complete the human/application access matrix. Okta and CyberArk extensions need separate product-specific evidence.
+Capture the exact rule removal time on a repeat run and complete the human/application access matrix. Okta and CyberArk extensions need separate product-specific evidence.
 
 ## Acceptance test
 An approved action succeeds, an unassigned action fails, and a new administration connection fails after the approved window.
