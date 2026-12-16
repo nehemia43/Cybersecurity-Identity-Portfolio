@@ -1,29 +1,27 @@
-# SC-500 Lab 500-03 — Time-limited SSH through Azure Bastion
+# SC-500-03 | Time-limited SSH through Azure Bastion
 
-**Status:** Fresh run planned. Results below from the earlier run are historical.
+**Passed on December 16, 2026 (UTC).** I verified that I could start an SSH session during a one-hour Just-in-Time (JIT) window and that a new session failed after expiry while the Linux VM was still running.
 
-## Architecture decision
+## What I tested
 
-Use Azure Bastion as the SSH administration path and just-in-time (JIT) access to limit the time an administrator can initiate a new connection. The lab checks the login and the temporary network rule separately.
+Could an administrator reach a Linux VM for maintenance without leaving SSH open permanently? I used Azure Bastion Developer for the connection and Microsoft Defender for Cloud JIT to control when the network security group (NSG) allowed traffic. Linux still required a valid account and password.
 
-## Earlier run
-
-SSH through Bastion succeeded during the approved access window. After expiry, a fresh connection failed while the VM was running and the temporary network security group allow rule was absent. Activity Log correlation, direct public SSH testing, and full cleanup verification remained pending. This test covered a fresh connection attempt.
-
-## Fresh run checklist
-
-| Checkpoint | Evidence to record | Result |
+| Stage | Expected behavior | What I observed |
 | --- | --- | --- |
-| Read-only inventory | VM power state, Bastion availability, SSH rule baseline, and Defender plan | Pending |
-| Approved window | Request and expiry times, temporary rule scope, and fresh SSH outcome | Pending |
-| After expiry | VM power state, temporary rule status, and fresh SSH outcome | Pending |
-| Audit correlation | Activity Log record or documented evidence gap | Pending |
-| Cleanup | Intended final state and actual resource and plan settings | Pending |
+| Before the request | SSH blocked | The priority 4096 rule denied inbound port 22. |
+| During the window | Only the requested source gets the temporary exception | A priority 100 rule allowed TCP port 22 from the single Bastion source address (/32). It took precedence over the deny rule. |
+| Sign-in | A valid Linux user can start a session | I checked the username, hostname, UTC time and SSH connection details in the Bastion terminal. |
+| After expiry | New sessions blocked | The temporary allow rule disappeared. The deny rule remained. I confirmed the VM was running and a fresh Bastion connection reported the target was unreachable. |
+| Cleanup | Release VM compute | I stopped the VM and verified **Stopped (deallocated)** in Azure Overview. |
 
-Record the expected result, observed result, timestamp, and sanitized evidence for each checkpoint. Add troubleshooting notes and design trade-offs as the run progresses.
+## How I checked the evidence
 
-## After lab completion
+The Azure Activity Log recorded the JIT request as accepted at 03:49:58 UTC. Linux recorded the first successful SSH login at 03:59:18 UTC, 9 minutes and 20 seconds later. For the 04:05:09 UTC session, I matched the source address and client port from `SSH_CONNECTION` to the accepted login in `journalctl`. All times are December 16 UTC.
 
-Summarize what was built, how the access path was tested, what issues came up, and what to keep or change next time. Use the recorded results for interview practice.
+An earlier login failed because I used an invalid Linux username. I checked the local account with `getent passwd` and used the SSH logs to distinguish a login failure from a network block. Keeping the VM running for the final test ruled out shutdown as the reason the connection failed.
 
-[Portfolio architecture and earlier evidence](https://aesthetic-pudding-79f963.netlify.app/architecture#identity)
+## Limits and next steps
+
+I tested new Bastion connections. I did not test whether an existing session would end or whether direct public SSH was reachable. The Activity Log timestamp records request acceptance. I did not capture the precise rule removal time. A repeat test could collect timestamped NSG changes. VM deallocation does not confirm removal of storage or other billable resources.
+
+[Identity design](../identity.md) · [Validation register](../validation-register.md)
