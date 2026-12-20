@@ -2,6 +2,8 @@
 
 Welcome to my master portfolio. This repository serves as a technical proof-of-concept for enterprise-grade Identity Security, showcasing **50 hands-on labs** and **10 GRC-focused projects** across the three core pillars: **IGA, AM, and PAM**.
 
+**[GCP Lab 01 · Secret Manager access tests](secure-multicloud-platform/gcp-lab-01/)** · Python verified the expected allow and deny results for two service accounts. [View portfolio](https://nehemia43.github.io/Cybersecurity-Identity-Portfolio/)
+
 ## 🎯 Executive Objective
 To architect scalable, automated, and AI-enhanced identity solutions that enforce **Zero Trust** principles, mitigate **HIPAA/SOX** compliance risks, and ensure seamless **Identity Lifecycle Management** in high-velocity enterprise environments.
 
@@ -48,8 +50,8 @@ To architect scalable, automated, and AI-enhanced identity solutions that enforc
 
 ## Secure Multi-Cloud Business Platform (in progress)
 
-A new enterprise-style Azure/GCP lab program connects five architecture case studies. Existing Azure component tests support the design; the integrated application, GCP implementation, detection, and Terraform are not yet complete.
+A new enterprise-style Azure/GCP lab program connects five architecture case studies. Existing Azure component tests support the design; the GCP Secret Manager test also passed. Application integration, detection and Terraform remain planned.
 
 - [Architecture overview and five chapters](secure-multicloud-platform/README.md)
 - [Validation register and limitations](secure-multicloud-platform/validation-register.md)
-- [Live portfolio architecture](https://aesthetic-pudding-79f963.netlify.app/architecture.html)
+- [Live portfolio architecture](https://nehemia43.github.io/Cybersecurity-Identity-Portfolio/architecture.html)
