@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b111b">
+  <meta name="description" content="Nehemia F. Shury’s identity and cloud security portfolio. Explore least-privilege lab notes, access-control designs, and security validation plans.">
+  <meta property="og:title" content="Nehemia F. Shury | Identity & Cloud Security Engineer">
+  <meta property="og:description" content="Least privilege. Clear decisions. Evidence that matters. Explore hands-on identity and security projects.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://nehemia43.github.io/Cybersecurity-Identity-Portfolio/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Nehemia F. Shury — Identity & Cloud Security Engineer</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=18">
+  <link rel="stylesheet" href="video-motion.css">
+  <script src="config.js?v=10" defer></script>
+  <script src="app.js?v=12" defer></script>
+  <script src="video-motion.js" defer></script>
+<script src="architecture-motion.js?v=3" defer></script></head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Nehemia Shury home"><span class="monogram">NS<span>.</span></span><span class="brand-name">NEHEMIA SHURY<span>IDENTITY & CLOUD SECURITY ENGINEER</span></span></a>
+      <button class="menu-button" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button>
+      <nav id="navigation" aria-label="Main navigation"><a href="#flagship">Architecture</a><a href="#experience">Experience</a><a href="#work">Selected work</a><a href='videos.html'>Videos</a><a href="#credentials">Credentials</a><a href="#about">About</a><a class="nav-contact" href="#contact">Let’s connect <span aria-hidden="true">↗</span></a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero container" id="home" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> IAM Professional | Okta | Entra ID | CyberArk PAM</p>
+        <h1 id="hero-heading">Identity and cloud security<br><span>with tested controls.</span></h1>
+        <p class="hero-description">I’m Nehemia F. Shury. I bring enterprise IAM experience to hands-on Azure security labs. Explore how I tested least-privilege access to secrets and private data, and time-limited SSH for administrators.</p>
+        <div class="actions"><a class="button primary" href="#flagship">Explore the flagship <span aria-hidden="true">↗</span></a><a class="button subtle" href="#azure-evidence">View Azure lab results <span aria-hidden="true">↗</span></a><a class="button subtle resume-link" hidden>Download résumé ↓</a></div>
+        <div class="hero-foot"><span>IDENTITY & ACCESS</span><span>CLOUD SECURITY</span><span>GOVERNANCE</span></div>
+      </div>
+      <div class="architecture iam-engine" aria-label="Interactive three-dimensional IAM access decision model">
+        <div class="panel-heading"><span><span class="dot"></span> IAM ACCESS ENGINE</span><span class="micro">INTERACTIVE / 3D</span></div>
+        <div class="iam-stage">
+          <div class="iam-scene" id="iam-scene">
+            <svg class="iam-links" viewBox="0 0 600 440" role="img" aria-label="Trust paths between IAM control layers">
+              <defs><linearGradient id="trust-line" x1="0" x2="1"><stop stop-color="#7ab8ff" stop-opacity=".2"/><stop offset=".5" stop-color="#7ab8ff"/><stop offset="1" stop-color="#74e0bd" stop-opacity=".35"/></linearGradient></defs>
+              <path d="M155 90 L300 205 L445 90 M300 205 L160 335 M300 205 L440 335 M160 335 L300 402 M440 335 L300 402" />
+            </svg>
+            <button class="iam-node identity active" type="button" data-iam-step="identity" aria-pressed="true"><span class="iam-icon">ID</span><span><small>01 · IDENTITY</small><strong>Jordan Lee</strong><em>Who is requesting access?</em></span></button>
+            <button class="iam-node authentication" type="button" data-iam-step="authentication" aria-pressed="false"><span class="iam-icon">MFA</span><span><small>02 · AUTHENTICATION</small><strong>Identity verified</strong><em>Password + trusted factor</em></span></button>
+            <button class="iam-node policy" type="button" data-iam-step="policy" aria-pressed="false"><span class="iam-icon">CA</span><span><small>03 · POLICY ENGINE</small><strong>Evaluate context</strong><em>User · device · risk · location</em></span></button>
+            <button class="iam-node role" type="button" data-iam-step="role" aria-pressed="false"><span class="iam-icon">RBAC</span><span><small>04 · AUTHORIZATION</small><strong>Least-privilege role</strong><em>What action is permitted?</em></span></button>
+            <button class="iam-node resource" type="button" data-iam-step="resource" aria-pressed="false"><span class="iam-icon">APP</span><span><small>05 · RESOURCE</small><strong>Protected workload</strong><em>Profile allowed · admin denied</em></span></button>
+            <button class="iam-node audit" type="button" data-iam-step="audit" aria-pressed="false"><span class="iam-icon">LOG</span><span><small>06 · AUDIT</small><strong>Decision recorded</strong><em>Evidence for review</em></span></button>
+            <div class="iam-core" aria-hidden="true"><span>POLICY</span><strong>ALLOW</strong><small>scoped access</small></div>
+          </div>
+          <div class="iam-status"><span class="pulse"></span><strong>ACCESS PATH</strong><span>Authenticated → evaluated → authorized → logged</span></div>
+        </div>
+        <div class="iam-controls" role="group" aria-label="Explore IAM decision stages">
+          <button type="button" data-iam-step="identity" class="active">1</button><button type="button" data-iam-step="authentication">2</button><button type="button" data-iam-step="policy">3</button><button type="button" data-iam-step="role">4</button><button type="button" data-iam-step="resource">5</button><button type="button" data-iam-step="audit">6</button>
+          <button type="button" class="iam-rotate" id="iam-rotate" aria-pressed="false">Rotate model</button>
+        </div>
+        <div class="iam-explainer" id="iam-explainer" aria-live="polite">
+          <span>01</span><div><strong>Identity establishes the subject.</strong><p>The access request starts with a person, workload, or agent represented by a unique identity.</p></div>
+        </div>
+        <p class="diagram-note">Select a layer to trace the IAM decision from request to audit evidence.</p>
+      </div>
+    </section>
+    <section class="container credentials" id="credentials">
+      <div class="credential-heading"><h2>Certifications &amp; exam passes</h2></div>
+      <div class="credential-columns">
+        <div>
+          <h3>Earned certifications</h3>
+          <div class="credential-group"><h4>Information security, governance & service management</h4><div class="credential-list"><span>CISM · Certified Information Security Manager</span><span>ITIL 4 Foundation</span></div></div>
+          <div class="credential-group"><h4>Identity, cloud & privileged access</h4><div class="credential-list"><span>Microsoft SC-300 · Identity and Access Administrator</span><span>Okta Certified Professional</span><span>Okta Certified Administrator</span></div></div>
+          <div class="credential-group"><h4>Cloud, architecture &amp; data</h4><div class="credential-list">
+            <span>AWS Certified Security – Specialty</span>
+            <span>Microsoft Certified: Cloud and AI Security Engineer Associate (SC-500)</span>
+            <span>Google Cloud Certified: Professional Cloud Security Engineer</span>
+            <span>Microsoft Certified: Cybersecurity Architect Expert (SC-100)</span>
+            <span>Microsoft Certified: SQL AI Developer Associate (DP-800)</span>
+          </div></div>
+          <div class="credential-group"><h4>CompTIA stack & data</h4><div class="credential-list"><span>Security+</span><span>CySA+ · Cybersecurity Analyst</span><span>PenTest+</span><span>Network+</span><span>A+</span><span>Project+</span><span>Data+</span></div></div>
+        </div>
+        <div>
+          <h3>CyberArk exams passed</h3>
+          <div class="credential-list"><span>CyberArk Defender – PAM · Exam passed Nov 6, 2026</span><span>CyberArk Sentry – Secrets Manager · Exam passed Nov 10, 2026</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container portfolio-evidence" id="azure-evidence" aria-labelledby="azure-evidence-heading">
+      <h2 id="azure-evidence-heading">Verified Azure lab results</h2>
+      <div class="evidence-results">
+        <div><h3>Key Vault access</h3><p>The workload identity read a test secret. Removing its read role denied access, and restoring the role brought it back.</p><a href="#project/azure50001" data-project="azure50001">Read the Key Vault case study ↗</a></div>
+        <div><h3>Private data access</h3><p>My Python script read one test row through a private endpoint. The VM identity could read the table but lacked permission to add, edit or delete rows.</p><a href="#project/azure50002" data-project="azure50002">Read the private data case study ↗</a></div>
+        <div><h3>Temporary SSH access</h3><p>Bastion SSH worked during the approved window. A fresh connection failed after expiry while the VM was running. Audit correlation is pending.</p><a href="#project/azure50003" data-project="azure50003">Read the Bastion case study ↗</a></div>
+      </div>
+      <h3>Project roadmap</h3>
+      <ol class="portfolio-roadmap">
+<li><strong>Verified · GCP 01</strong> · <a href="#gcp-lab-01">Two Secret Manager access checks passed in Python</a>.</li>
+        <li><strong>Verified &middot; 500-01 and 500-02</strong> &middot; Key Vault and private data access. <a href="architecture.html#sql-reader">See the Python SQL reader results</a>.</li>
+        <li><strong>In progress &middot; 500-03</strong> &middot; Repeat the Bastion sign-in and expiry tests and match them to Azure activity logs.</li>
+        <li><strong>Next &middot; 500-04 and 500-05</strong> &middot; Test AI agent access limits, then detect configuration changes with Defender for Cloud and Sentinel.</li>
+        <li><strong>Planned</strong> · Build the connected portfolio projects, including the <a href='architecture.html#dp800-projects'>DP-800 SQL and AI projects</a> and the <a href='architecture.html#gcp-security-projects'>Google Cloud security extension</a>.</li>
+        <li><strong>Planned</strong> · Start hands-on CyberArk labs with Conjur JWT authentication.</li>
+      </ol>
+    </section>
+    <div class="discipline-strip"><div class="container"><span>BUILT AROUND</span><strong>Identity lifecycle</strong><b>✦</b><strong>Privileged access</strong><b>✦</b><strong>Cloud controls</strong><b>✦</b><strong>Audit readiness</strong></div></div>
+
+<section class="section container flagship" id="flagship" aria-labelledby="flagship-heading"><div class="section-heading"><div><p class="eyebrow">FLAGSHIP / PLATFORM DESIGN</p><h2 id="flagship-heading">One platform.<br>Five security perspectives.</h2></div><p>A fictional company’s internal document and reporting platform. I tested access controls in Azure and Google Cloud. The integrated application remains in design.</p></div><div class="flagship-summary"><h3>Secure Multi-Cloud<br>Business Platform</h3><div><p>Connect identity, private infrastructure, protected data, detection, and secure delivery around one set of business requirements.</p><div class="actions"><a class='button primary' href='architecture.html'>Explore the architecture ↗</a><a class="button subtle" href="https://github.com/nehemia43/Cybersecurity-Identity-Portfolio" target="_blank" rel="noopener noreferrer">View GitHub ↗</a></div></div></div><div class="flow-toolbar" id="architecture-flow"><h3>Architecture flow</h3><button type="button" class="flow-replay" hidden>▶ Play animation</button></div><div class="blueprint blueprint-animated" role="img" aria-label="Proposed architecture: users authenticate through identity controls to an application; the application uses workload identity and private connections to data services. Audit evidence feeds detection. Administrators use a separate Bastion and JIT path. Terraform delivery is planned."><div class="blueprint-top"><span>SHARED ARCHITECTURE / PROPOSED</span><span>AZURE FIRST → GCP EXTENSION</span></div><div class="flow-grid"><div class="flow-node"><small>01 / HUMAN IDENTITY</small><strong>Employees & admins</strong><span>Separate roles and access paths</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><small>02 / APPLICATION</small><strong>Internal reporting</strong><span>User authorization · planned</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node verified-node"><small>03 / WORKLOAD ACCESS</small><strong>Private data services</strong><span>Azure component tests recorded</span></div></div><div class="blueprint-rails"><div><strong>MANAGEMENT PATH</strong><span>Bastion + JIT · expiry tested</span></div><div><strong>AUDIT & DETECTION</strong><span>Logs → query → alert · planned</span></div><div><strong>REPEATABLE DELIVERY</strong><span>Terraform + OIDC pipeline · planned</span></div></div><p>Conceptual target architecture. Azure and GCP implementations remain separate until a cross-cloud connection has a defined requirement.</p></div><section class="lab-replays" hidden aria-labelledby="lab-replays-title">
+  <h3 id="lab-replays-title">Replay a verified lab test</h3>
+  <div class="lab-replay-options" role="group" aria-label="Choose a lab replay">
+    <button type="button" data-replay="bastion" aria-pressed="false">Bastion JIT</button>
+    <button type="button" data-replay="key-vault" aria-pressed="false">Key Vault</button>
+    <button type="button" data-replay="sql" aria-pressed="false">Private SQL</button>
+  </div>
+  <ol class="lab-replay-steps"></ol>
+  <p class="lab-replay-summary" aria-live="polite"></p>
+</section><div class="chapter-grid"><a class='chapter-card' href='architecture.html#foundations'><div class="chapter-top"><span>CHAPTER 01</span><span class="chapter-status ">Design only</span></div><h3>Cloud foundations &amp; governance</h3><p>Define the business requirements, trust boundaries, resource structure, policies, and cost controls.</p><span class="chapter-tags">Threat model · Azure Policy · GCP resource design</span><span class="chapter-open">Explore decisions & evidence ↗</span></a><a class='chapter-card' href='architecture.html#identity'><div class="chapter-top"><span>CHAPTER 02</span><span class="chapter-status progress">Lab tests verified</span></div><h3>Identity &amp; privileged access</h3><p>Separate employee, administrator, application, and deployment identities around the smallest required access.</p><span class="chapter-tags">Entra ID · Managed identity · Bastion · JIT</span><span class="chapter-open">Explore decisions & evidence ↗</span></a><a class='chapter-card' href='architecture.html#data'><div class="chapter-top"><span>CHAPTER 03</span><span class="chapter-status progress">Lab tests verified</span></div><h3>Application &amp; data protection</h3><p>Protect document and reporting data with private service access and explicit read-versus-write permissions.</p><span class="chapter-tags">Private Link · Blob Storage · Azure SQL · Secret Manager planned</span><span class="chapter-open">Explore decisions & evidence ↗</span></a><a class='chapter-card' href='architecture.html#detection'><div class="chapter-top"><span>CHAPTER 04</span><span class="chapter-status ">Design only</span></div><h3>Detection &amp; incident response</h3><p>Turn access decisions and configuration changes into useful detection and investigation evidence.</p><span class="chapter-tags">Diagnostic logs · KQL planned · Azure Monitor planned</span><span class="chapter-open">Explore decisions & evidence ↗</span></a><a class='chapter-card' href='architecture.html#delivery'><div class="chapter-top"><span>CHAPTER 05</span><span class="chapter-status ">Design only</span></div><h3>Secure delivery &amp; operations</h3><p>Make the proven configuration reproducible, reviewable, and resistant to unsafe changes.</p><span class="chapter-tags">Terraform planned · GitHub Actions planned · OIDC planned</span><span class="chapter-open">Explore decisions & evidence ↗</span></a></div><p class="scope-note"><strong>Evidence boundary:</strong> verified lab components do not mean the entire platform is complete. Each chapter shows the lab results and remaining work.</p></section>
+    <section class="section container" id="new-portfolio-labs" aria-labelledby="new-portfolio-labs-title">
+  <div class="section-heading"><div><h2 id="new-portfolio-labs-title">AI assurance and Azure security labs</h2></div></div>
+  <div class="chapter-grid">
+    <a class="chapter-card" href="architecture.html#rag-trust-verifier">
+      <span class="chapter-status progress">Tested locally</span>
+      <h3>RAG Trust Verifier</h3><p>Check AI-generated claims against approved policy text. The demo flagged a changed rotation period and supported an unchanged retention rule.</p><span class="chapter-open">Read the case study &#8599;</span>
+    </a>
+    <a class="chapter-card" href="architecture.html#azure-security-expansion">
+      <span class="chapter-status">Planned builds</span>
+      <h3>Three Azure security projects</h3><p>Explore hybrid SOC automation, private networking and AKS, and multicloud posture and governance.</p><span class="chapter-open">View the lab roadmap &#8599;</span>
+    </a>
+  </div>
+</section>
+<section class="section container experience-section" id="experience" aria-labelledby="experience-heading">
+      <div class="section-heading"><div><p class="eyebrow">01 / PROFESSIONAL EXPERIENCE</p><h2 id="experience-heading">Enterprise IAM work.<br>Clear operational evidence.</h2></div><p>Experience connecting daily access operations to least privilege, governance, and audit readiness.</p></div>
+      <article class="experience-card">
+        <div class="experience-title"><div><span>AGILENT TECHNOLOGIES</span><h3>Identity & Access Management</h3></div><p>Enterprise IAM experience</p></div>
+        <div class="experience-impact">
+          <div><span>01</span><strong>Provisioning</strong><p>Supported identity and access provisioning workflows with attention to role scope, approvals, and accurate fulfillment.</p></div>
+          <div><span>02</span><strong>Access reviews</strong><p>Helped evaluate access against business need and supported review evidence for accountable decisions.</p></div>
+          <div><span>03</span><strong>Least privilege</strong><p>Applied access boundaries that separate routine permissions from administrative authority.</p></div>
+          <div><span>04</span><strong>Audit documentation</strong><p>Maintained clear records that connect requests, approvals, access changes, and review outcomes.</p></div>
+        </div>
+        <div class="experience-tools"><span>IAM OPERATIONS</span><span>ACCESS GOVERNANCE</span><span>PROVISIONING</span><span>AUDIT READINESS</span></div>
+      </article>
+    </section>
+
+    <section class="section container" id="work" aria-labelledby="work-heading">
+      <div class="section-heading"><div><p class="eyebrow">02 / SELECTED WORK</p><h2 id="work-heading">The evidence behind<br>the architecture.</h2></div><p>Identity walkthroughs and security tests in Azure and Google Cloud support the flagship. Design outlines and planned assessments stay clearly labeled.</p></div>
+      <div class="filter-row"><div class="filters" role="group" aria-label="Filter projects"><button class="filter active" data-filter="all" aria-pressed="true">All projects <span>8</span></button><button class="filter" data-filter="identity" aria-pressed="false">Identity & access</button><button class="filter" data-filter="governance" aria-pressed="false">Governance</button><button class="filter" data-filter="operations" aria-pressed="false">Security operations</button></div><span class="result-count" id="result-count" aria-live="polite">8 projects</span></div>
+      <div class="project-grid">
+<article class="project compact" data-category="identity" id="gcp-lab-01">
+<div class="project-top"><span class="project-number">GCP 01</span><span class="status documented">2/2 checks passed</span></div>
+<div class="project-body"><p class="eyebrow">GOOGLE CLOUD · IAM · PYTHON</p><h3>Who can read a secret?</h3>
+<p>I tested the same Secret Manager value under two service accounts. Python checked both responses without printing the secret.</p>
+<div class="track-proof"><p><strong>ALLOW</strong> The reader retrieved the test value.</p><p><strong>DENY</strong> Secret Manager blocked the second identity.</p></div>
+<a class="project-link" href="architecture.html#gcp-security-projects">See how I verified access ↗</a></div></article>
+        <article class="project featured" data-category="identity">
+          <div class="project-top"><span class="project-number">01</span><span class="status documented">Completed lab · Walkthrough available</span></div>
+          <div class="lab-card-video"><video id="lab-card-player" controls playsinline preload="metadata" aria-label="IAM LDAP lab walkthrough"><source src="assets/lldap-walkthrough.mp4" type="video/mp4">Your browser does not support this video.</video><button type="button" id="play-lab-card" class="button primary">▶ Watch my Lab 1 video <span>1:24</span></button></div>
+          <div class="project-body"><p class="eyebrow">IDENTITY & ACCESS · LLDAP</p><h3>IAM LDAP: Your first group policy.</h3><p>A least-privilege directory lab exploring scoped membership and separation from administrative roles.</p><div class="tags"><span>LDAP</span><span>Group membership</span><span>Access testing</span></div><a href="#project/lldap" class="project-link" data-project="lldap">Watch lab & read case study <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="project featured sc300-project" data-category="identity">
+          <div class="project-top"><span class="project-number">02</span><span class="status documented">Completed series · Evidence walkthrough</span></div>
+          <div class="lab-card-video" id="sc300-video"><video controls playsinline preload="metadata" poster="assets/sc300-walkthrough-poster.jpg?v=2" aria-label="Microsoft SC-300 lab evidence walkthrough"><source src="assets/sc300-lab-evidence-walkthrough-silent.mp4?v=4" type="video/mp4">Your browser does not support this video.</video></div>
+          <section class="slide-deck" id="sc300-deck" aria-labelledby="sc300-deck-title">
+            <div class="slide-deck-heading"><div><p class="eyebrow">CLICK-THROUGH PRESENTATION</p><h4 id="sc300-deck-title">Explore all 31 slides</h4></div><button class="deck-expand" type="button" aria-expanded="false">Open presentation ↗</button></div>
+            <div class="deck-stage" hidden>
+              <figure><img src="assets/sc300-slides/000-opening.jpg" alt="SC-300 walkthrough opening slide"><figcaption><span class="deck-title">Opening</span><span class="deck-count">1 / 31</span></figcaption></figure>
+              <div class="deck-controls"><button type="button" class="deck-prev">← Previous</button><button type="button" class="deck-next">Next →</button></div>
+              <div class="deck-thumbnails" aria-label="SC-300 presentation slides"></div>
+            </div>
+          </section>
+          <div class="project-body"><p class="eyebrow">IDENTITY & ACCESS · MICROSOFT ENTRA</p><h3>SC-300: Identity controls with evidence.</h3><p>An eight-part lab series covering identity lifecycle, licensing, MFA, Conditional Access, guest governance, access reviews, and privileged access through PIM.</p><div class="tags"><span>Microsoft Entra ID</span><span>Conditional Access</span><span>PIM</span><span>Identity Governance</span></div><a class="project-link" href="assets/sc300-lab-evidence-walkthrough-silent.mp4" download>Download the silent walkthrough <span aria-hidden="true">↓</span></a></div>
+        </article>
+        <article class="project compact applied-example" data-category="identity"><div class="project-top"><span class="project-number">03</span><span class="status documented">Credential-backed practice</span></div><div class="project-body"><p class="eyebrow">IDENTITY LIFECYCLE · OKTA</p><h3>Provision access with lifecycle controls.</h3><p>An Okta-focused example connecting joiner, mover, and leaver events to groups, application assignments, review points, and deprovisioning.</p><div class="tags"><span>Okta</span><span>Lifecycle management</span><span>Group assignment</span><span>Deprovisioning</span></div><div class="track-proof"><p><strong>ALLOW</strong> Approved user receives the scoped application assignment.</p><p><strong>REMOVE</strong> Access is withdrawn when the approved lifecycle condition ends.</p></div><a class="project-link" href="#experience">Connect to IAM experience <span aria-hidden="true">↗</span></a></div></article>
+        <article class="project compact applied-example" data-category="operations"><div class="project-top"><span class="project-number">04</span><span class="status">Automation example · documenting</span></div><div class="project-body"><p class="eyebrow">IAM OPERATIONS · AUTOMATION</p><h3>Turn repeatable access work into a controlled workflow.</h3><p>A documented automation pattern for validating request inputs, applying scoped changes, logging outcomes, and routing exceptions for human review.</p><div class="tags"><span>Workflow automation</span><span>Validation</span><span>Audit logging</span><span>Exception handling</span></div><div class="track-proof"><p><strong>AUTOMATE</strong> Approved, repeatable steps with complete inputs.</p><p><strong>ESCALATE</strong> Missing approval, excessive scope, or failed validation.</p></div><a class="project-link" href="#approach">See the validation approach <span aria-hidden="true">↗</span></a></div></article>
+        <article class="project" data-category="identity">
+          <div class="project-top"><span class="project-number">05</span><span class="status">Design outline</span></div>
+          <div class="project-art keycloak-art" aria-hidden="true"><span class="art-label">AUTHENTICATION / TRUST BOUNDARY</span><div class="realm"><span>APPLICATION</span><i>⇄</i><strong>Identity realm</strong><i>⇄</i><span>USER</span></div><div class="art-bottom">SSO <span>·</span> PASSWORD POLICY <span>·</span> LOCKOUT</div></div>
+          <div class="project-body"><p class="eyebrow">IDENTITY & ACCESS · KEYCLOAK</p><h3>One identity. Scoped trust.</h3><p>A dedicated realm, controlled sign-in, and a validation plan for roles and brute-force protection.</p><div class="tags"><span>SSO</span><span>Realm isolation</span><span>RBAC</span></div><a href="#project/keycloak" class="project-link" data-project="keycloak">Explore the design <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="project compact" data-category="governance"><div class="project-top"><span class="project-number">06</span><span class="status">Planned validation</span></div><div class="project-body"><p class="eyebrow">GOVERNANCE · OPENSCAP</p><h3>Turn drift into decisions.</h3><p>A CIS benchmark assessment plan for a payroll server, connecting configuration findings to remediation priorities.</p><div class="tags"><span>Linux hardening</span><span>CIS</span><span>Audit reporting</span></div><a href="#project/openscap" class="project-link" data-project="openscap">Explore the assessment <span aria-hidden="true">↗</span></a></div></article>
+        <article class="project compact" data-category="operations"><div class="project-top"><span class="project-number">07</span><span class="status">Planned validation</span></div><div class="project-body"><p class="eyebrow">SECURITY OPERATIONS · OSQUERY</p><h3>Follow the endpoint evidence.</h3><p>A threat-hunting plan connecting suspicious processes, network activity, and persistence on a Linux web server.</p><div class="tags"><span>Threat hunting</span><span>SQL</span><span>Linux</span></div><a href="#project/osquery" class="project-link" data-project="osquery">Explore the investigation <span aria-hidden="true">↗</span></a></div></article>
+      </div>
+    </section>
+
+    <section class="section container" id="enterprise-tracks" aria-labelledby="tracks-heading">
+      <div class="section-heading"><div><p class="eyebrow">ENTERPRISE SECURITY / TRACKS 2–4</p><h2 id="tracks-heading">Extend the boundary.<br>Across clouds and privileged access.</h2></div><p>Business requirements, technical changes, and explicit allowed-versus-blocked test plans.</p></div>
+      <div class="enterprise-grid">
+        <article class="project compact"><div class="project-top"><span class="project-number">TRACK 02</span><span class="status documented">Labs 500-01 &amp; 500-02 validated</span></div><div class="project-body"><p class="eyebrow">CLOUD & AI SECURITY · SC-500</p><h3>Five labs.<br>One defensible cloud boundary.</h3><p>Protect secrets, private data services, administrative access, AI agents, and continuous cloud posture.</p><div class="tags"><span>Key Vault</span><span>Private Link</span><span>Bastion</span><span>Defender</span><span>Sentinel</span></div><div class="track-proof"><p><strong>COMPLETED TESTS</strong> 500-01 &amp; 500-02 · Identity and private-data boundaries.</p><p><strong>EVIDENCE</strong> Authorized secret retrieval plus 403 denial.</p></div><a class="project-link" href="#project/azure" data-project="azure">Open the SC-500 roadmap <span aria-hidden="true">↗</span></a></div></article>
+        <article class="project compact"><div class="project-top"><span class="project-number">TRACK 03</span><span class="status">Planned validation</span></div><div class="project-body"><p class="eyebrow">AWS SECURITY SPECIALTY · SCS-C02</p><h3>Federated access.<br>Enforced boundaries.</h3><p>Connect Entra ID to IAM Identity Center, scope KMS and secret access, and protect logging with member-account guardrails.</p><div class="track-proof"><p><strong>ALLOW</strong> Scoped federated role retrieves an approved secret.</p><p><strong>BLOCK</strong> Covered attempts to disable CloudTrail or deploy in unapproved regions.</p></div><a class="project-link" href="#project/aws" data-project="aws">Open AWS track <span aria-hidden="true">↗</span></a></div></article>
+        <article class="project compact"><div class="project-top"><span class="project-number">TRACK 04</span><span class="status">Planned validation</span></div><div class="project-body"><p class="eyebrow">CYBERARK · PRIVILEGED ACCESS</p><h3>Privileged sessions.<br>Without shared passwords.</h3><p>Build the LAB-IT-ADMINS Safe, rotate credentials through CPM, and broker recorded sessions through PSM.</p><div class="track-proof"><p><strong>ALLOW</strong> Authorized operator starts a brokered session.</p><p><strong>BLOCK</strong> Credential retrieval and new sessions for identities without the required permissions.</p></div><a class="project-link" href="#project/cyberark" data-project="cyberark">Open CyberArk track <span aria-hidden="true">↗</span></a></div></article>
+      </div>
+    </section>
+
+    <section class="section container sc500-section" id="sc500-labs" aria-labelledby="sc500-heading">
+      <div class="section-heading"><div><p class="eyebrow">TRACK 02 / SC-500 LAB SERIES</p><h2 id="sc500-heading">Five cloud boundaries.<br>Five evidence stories.</h2></div><p>Each lab has its own business requirement, security design, allowed test, blocked or alerted test, and dedicated video slot.</p></div>
+      <div class="sc500-lab-grid">
+        <article class="project compact"><div class="project-top"><span class="project-number">500-01</span><span class="status documented">Validated · Video available</span></div><div class="lab-card-video"><video controls playsinline preload="none" poster="assets/key-vault-poster.jpg" aria-label="Lab 500-01 walkthrough"><source src="assets/key-vault-managed-identity-walkthrough.mp4" type="video/mp4"></video></div><div class="project-body"><p>Draft computer narration · Key Vault, managed identity, and allow → deny → restore.</p><p class="eyebrow">KEY VAULT · MANAGED IDENTITY</p><h3>Secrets without password exposure.</h3><p>Let the approved workload retrieve its secret while unassigned identities and public paths remain outside the boundary.</p><div class="track-proof"><p><strong>ALLOW</strong> Managed identity retrieves the assigned secret.</p><p><strong>DENY / RESTORE</strong> Role removed: 403. Role restored: 200.</p></div><a class="project-link" href="#project/azure50001" data-project="azure50001">Open Lab 500-01 <span aria-hidden="true">↗</span></a></div></article>
+        <article class="project compact"><div class="project-top"><span class="project-number">500-02</span><span class="status documented">Validated · Video available</span></div><div class="lab-card-video"><video controls playsinline preload="none" poster="assets/data-services-poster.jpg" aria-label="Lab 500-02 walkthrough"><source src="assets/private-data-services-walkthrough.mp4" type="video/mp4"></video></div><div class="project-body"><p>Silent walkthrough · 5:09 · Private Blob and SQL reads, denied writes, and network boundaries.</p><p class="eyebrow">STORAGE · SQL · PRIVATE LINK</p><h3>Private data services without public endpoints.</h3><p>Route approved application traffic through private connectivity and reject public or insecure paths.</p><div class="track-proof"><p><strong>ALLOW</strong> Private Blob reads and a Python SQL query passed.</p><p><strong>BLOCK</strong> Blob write: 403. SQL INSERT: 229. SQL public path denied.</p></div><a class="project-link" href="#project/azure50002" data-project="azure50002">Open Lab 500-02 <span aria-hidden="true">↗</span></a></div></article>
+        <article class="project compact"><div class="project-top"><span class="project-number">500-03</span><span class="status documented">Expiry tested · Audit pending</span></div><div class="project-body"><p class="eyebrow">BASTION · JIT VM ACCESS</p><h3>Time-limited SSH through Azure Bastion.</h3><p>Test how an approved SSH window changes access to a running Linux VM.</p><div class="track-proof"><p><strong>ALLOW</strong> Bastion login during the JIT window observed.</p><p><strong>BLOCK</strong> A fresh Bastion connection failed after expiry. Audit correlation is pending.</p></div><a class="project-link" href="#project/azure50003" data-project="azure50003">Open Lab 500-03 <span aria-hidden="true">↗</span></a></div></article>
+        <article class="project compact"><div class="project-top"><span class="project-number">500-04</span><span class="status">Planned</span></div><div class="project-body"><p class="eyebrow">AI AGENTS · DATA SECURITY</p><h3>Governed AI without excessive data access.</h3><p>Scope users, agent identities, connectors, and enterprise data around an approved use case.</p><div class="track-proof"><p><strong>ALLOW</strong> Authorized user queries approved data.</p><p><strong>BLOCK / DETECT</strong> Unauthorized access or overexposed content.</p></div><a class="project-link" href="#project/azure50004" data-project="azure50004">Open Lab 500-04 <span aria-hidden="true">↗</span></a></div></article>
+        <article class="project compact"><div class="project-top"><span class="project-number">500-05</span><span class="status">Planned</span></div><div class="project-body"><p class="eyebrow">DEFENDER FOR CLOUD · SENTINEL</p><h3>Continuous posture and drift detection.</h3><p>Connect posture findings, activity evidence, analytics, investigation, and remediation.</p><div class="track-proof"><p><strong>PASS</strong> Compliant lab resources meet the selected baseline.</p><p><strong>ALERT</strong> Controlled configuration drift produces evidence.</p></div><a class="project-link" href="#project/azure50005" data-project="azure50005">Open Lab 500-05 <span aria-hidden="true">↗</span></a></div></article>
+      </div>
+    </section>
+
+    <section class="approach-band" id="approach"><div class="container section"><div class="section-heading"><div><p class="eyebrow">02 / THE APPROACH</p><h2>Security is a decision.<br>Evidence makes it useful.</h2></div><p>A consistent way to explain what a control<br class="desktop-only"> should do—and how to test its boundaries.</p></div><div class="steps"><article><span>01 <i>↗</i></span><h3>Start with the need.</h3><p>Identify who needs access, to which resource, and why. Define the boundary before choosing the control.</p></article><article><span>02 <i>↗</i></span><h3>Make the smallest grant.</h3><p>Scope groups, roles, and policies around the task. Separate routine access from administrative authority.</p></article><article><span>03 <i>↗</i></span><h3>Test both directions.</h3><p>Check the intended action and the forbidden action with a non-admin identity. Keep the artifacts and limitations.</p></article></div></div></section>
+
+    <section class="section container"><div class="section-heading"><div><p class="eyebrow">PLANNED BUILD / SECURE DELIVERY</p><h2>Infrastructure and identity, delivered with care.</h2></div><p>A connected CI/CD project for Azure infrastructure and a test identity application, with scoped access, reviewed changes and security checks.</p></div><a class='button secondary' href='architecture.html#cicd-project'>Explore the project plan ↗</a></section>
+    <section class="section container evidence-section" id="evidence"><div><p class="eyebrow">03 / EVIDENCE, WITH CONTEXT</p><h2>Know what you’re<br>looking at.</h2><p class="section-description">Good documentation separates an observed result from a proposed test. Every project states what is available and what still needs validation.</p><a class="text-link" href="#project/lldap" data-project="lldap">Inspect the LDAP lab notes <span aria-hidden="true">↗</span></a></div><div class="evidence-ledger"><div class="ledger-heading"><span>ARTIFACT REGISTER</span><span>STATUS</span></div><div><span><strong>LDAP configuration & access notes</strong><small>Written summary from the original portfolio</small></span><span class="ledger-state available">Available</span></div><div><span><strong>LDAP recorded walkthrough</strong><small>Create Your First Group Policy</small></span><a class="ledger-state available" href="#project/lldap" data-project="lldap">Watch ↗</a></div><div><span><strong>Keycloak, OpenSCAP & osquery results</strong><small>Test plans; no measured results published</small></span><span class="ledger-state">Pending</span></div><div><span><strong>Introduction video</strong><small>A short introduction to the portfolio</small></span><a class="ledger-state available" href="#introduction">Watch ↓</a></div></div></section>
+
+    <section class="section container about-section" id="about"><div class="about-copy"><p class="eyebrow">04 / BEHIND THE WORK</p><h2>Technical curiosity.<br>A governance mindset.</h2><p>I’m Nehemia F. Shury, an IAM professional and Identity & Cloud Security Engineer focused on least-privilege access, identity lifecycle operations, cloud protection, and privileged access management.</p><p>My Agilent IAM experience and hands-on portfolio share the same discipline: understand the business need, provision the smallest appropriate access, review it, and preserve evidence that explains the decision.</p><div class="education"><span>EDUCATION</span><strong>B.S. in Cybersecurity and Information Assurance</strong><p>Western Governors University</p></div></div><div id="introduction" class="intro-panel"><div class="video-frame"><video controls playsinline preload="metadata" poster="video-poster.svg" aria-label="Introduction by Nehemia F. Shury"><source src="assets/introduction.mp4" type="video/mp4">Your browser does not support video. <a href="assets/introduction.mp4">Download the introduction</a>.</video></div><div class="video-description"><span class="eyebrow">MEET NEHEMIA</span><h3>The thinking behind the work.</h3><p>A personal introduction to my security portfolio.</p><a href="assets/introduction.mp4" download>Download video <span aria-hidden="true">↓</span></a></div></div></section>
+
+    <section class="container contact-section" id="contact"><div><p class="eyebrow">05 / LET’S CONNECT</p><h2>Explore the design.<br><span>Inspect the evidence.</span></h2><p>Architecture decisions, identity controls, and cloud security tests.<br>Follow the work as the platform develops.</p></div><div class="contact-actions" id="contact-actions"><p id="contact-pending">Explore the project documentation and evidence on GitHub.</p><a class="button secondary" href="#work">Browse the projects <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <footer class="container footer"><a class="monogram" href="#home" aria-label="Back to top">NS<span>.</span></a><p>© <span id="year">2026</span> Nehemia F. Shury</p><span>Built with intention. Documented with care.</span><a href="#home">Back to top ↑</a></footer>
+  <dialog id="case-dialog" aria-labelledby="case-title"><div class="dialog-toolbar"><span>PROJECT NOTEBOOK</span><button id="close-dialog" class="close-button" aria-label="Close case study">Close ×</button></div><div id="case-content"></div></dialog>
+  <noscript><div class="noscript">Project previews are visible above. Enable JavaScript to open the full notebooks and filters, or <a href="assets/lldap-notes.md">download the LDAP notes</a>.</div></noscript>
+</body>
+</html>
+
+

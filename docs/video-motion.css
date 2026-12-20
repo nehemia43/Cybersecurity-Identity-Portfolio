@@ -1,0 +1,49 @@
+.video-frame{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden}
+.motion-overlay{position:absolute;inset:0 0 48px;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:16px 20px 15px;background:linear-gradient(180deg,#050d1966 0%,transparent 23%,transparent 40%,#050d1999 70%,#050d19ed 100%);z-index:1}
+.motion-chapter{align-self:flex-start;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#e1ecf9;background:#0b1529cf;padding:5px 9px;border-left:2px solid #80baff;border-radius:2px}
+.motion-title-block{border-left:2px solid #80baff;padding-left:12px;animation:motion-line .45s ease-out both}
+.motion-kicker{font-size:8px;font-weight:600;letter-spacing:.14em;color:#9dcaff;margin-bottom:6px;line-height:1.4}
+.motion-title{display:flex;gap:0 .25em;flex-wrap:wrap;color:white;letter-spacing:-.04em;font-size:clamp(18px,4.7cqw,40px);font-weight:700;line-height:1.15;text-shadow:0 2px 15px #0008;overflow:hidden}
+.motion-word{display:inline-block;animation:motion-reveal .55s cubic-bezier(.2,.75,.25,1) both}
+.motion-word.word-1{animation-delay:.12s}.motion-word.word-2{animation-delay:.24s}
+.motion-detail{font-size:clamp(9px,1.8cqw,16px);color:#d3dfed;margin-top:7px;line-height:1.4;animation:motion-reveal .5s .24s both}
+[data-tone="mint"] .motion-title-block{border-color:#89d6bb}[data-tone="mint"] .motion-kicker{color:#a8e8cf}
+[data-tone="split"] .word-0{color:#9ce5c3}[data-tone="split"] .word-1{color:#ffb9b7}
+.motion-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#132031;border-top:1px solid #314258;padding:10px 16px}
+.motion-toolbar>div{display:flex;gap:8px}.motion-label{font-size:8px;letter-spacing:.12em;color:#a8c6e3}
+.motion-toolbar button{padding:8px 10px;font-size:10px;min-height:36px;border:1px solid #41566f;border-radius:4px;background:#1b2d43;color:#e4eef9}
+.motion-toolbar button:hover{background:#294461}
+.video-chapters{border-bottom:1px solid var(--line);background:#0f1b2a;padding:0 16px}
+.video-chapters summary{cursor:pointer;font-size:12px;padding:14px 0;color:#d6e8fb}.video-chapters summary>span{float:right;font-size:9px;color:#a3b8cd;margin-top:3px}
+.chapter-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px}
+.chapter-grid button{display:flex;gap:10px;text-align:left;align-items:center;min-height:42px;padding:8px;background:#17283b;font-size:10px;border:1px solid #2a3f56;border-radius:4px}.chapter-grid button>span{color:#9fcfff;font-family:monospace}.chapter-grid button[aria-current="true"]{border-color:#80baff;background:#253e57}.video-chapters>p{font-size:10px;margin:0 0 15px;color:#aabbd0}
+.motion-still *{animation:none!important}.motion-paused *{animation:none!important}
+.video-frame:fullscreen{background:black;display:flex;align-items:center;justify-content:center;width:100%;height:100%}.video-frame:fullscreen video{height:100%;width:100%;object-fit:contain}.video-frame:fullscreen .motion-overlay{inset:0 0 65px;padding:4vw}.video-frame:fullscreen .motion-title{font-size:clamp(30px,5vw,74px)}.video-frame:fullscreen .motion-kicker{font-size:clamp(10px,1.2vw,18px)}.video-frame:fullscreen .motion-chapter{font-size:14px}.video-frame:fullscreen .motion-detail{font-size:clamp(14px,1.8vw,24px)}
+@keyframes motion-reveal{from{opacity:0;transform:translateY(105%)}to{opacity:1;transform:translateY(0)}}
+@keyframes motion-line{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:720px){.motion-overlay{padding:10px 12px;bottom:42px}.motion-chapter{font-size:7px;padding:3px 6px}.motion-title-block{padding-left:8px}.motion-kicker{font-size:6px;letter-spacing:.08em;margin-bottom:4px}.motion-detail{margin-top:4px}.motion-label{font-size:7px}.motion-toolbar{padding:8px 10px}.motion-toolbar button{font-size:9px;padding:6px 8px}.motion-toolbar>div{gap:5px}}
+@media(prefers-reduced-motion:reduce){.motion-overlay *{animation:none!important}}
+
+.motion-exit{display:none}.video-frame:fullscreen .motion-exit{display:block;position:absolute;right:22px;top:20px;z-index:3;background:#101d30e8;color:white;border:1px solid #7894b2;border-radius:5px;padding:10px 14px;font-size:13px}
+.video-start-screen{position:absolute;inset:0 0 44px;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding:20px;pointer-events:none}.video-replay-screen{background:#101b2b url(video-poster.svg) center/cover no-repeat}.video-start-button{pointer-events:auto;cursor:pointer;background:#9cccff;color:#071526;box-shadow:0 5px 25px #0006;border:1px solid #d9ecff;border-radius:7px;padding:13px 20px;font-size:14px;font-weight:700;min-height:48px}.video-start-button:hover{background:#c4e2ff}@media(max-width:1000px){.video-start-screen{padding:10px}.video-start-button{font-size:12px;padding:10px 14px}}
+/* Animated titles occupy their own band, never the video picture. */
+.video-picture{position:relative;width:100%;min-height:0;background:#000}
+.motion-overlay{position:relative;inset:auto;min-height:166px;justify-content:center;gap:12px;padding:18px 20px;background:#101d2d;border-top:1px solid #2b4159;pointer-events:auto}
+.motion-chapter{padding:0;border:0;background:none;color:#9caec2;font-size:9px}
+.motion-title-block{padding-left:12px;animation:motion-line .32s ease-out both}
+.motion-title{font-size:clamp(20px,4.3cqw,29px);line-height:1.25;text-shadow:none;overflow:visible}
+.motion-kicker{font-size:9px;line-height:1.5;margin-bottom:6px}
+.motion-detail{font-size:11px;line-height:1.6;margin-top:7px}
+.motion-word{animation-name:motion-soft-reveal}
+.motion-detail{animation-name:motion-soft-reveal}
+@keyframes motion-soft-reveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.video-frame:fullscreen{display:flex;flex-direction:column;align-items:stretch;justify-content:stretch}
+.video-frame:fullscreen .video-picture{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.video-frame:fullscreen video{height:100%;width:100%;object-fit:contain;aspect-ratio:auto}
+.video-frame:fullscreen .motion-overlay{position:relative;inset:auto;flex:0 0 auto;min-height:155px;padding:18px 5vw;gap:8px}
+.video-frame:fullscreen .motion-title{font-size:clamp(23px,3vw,40px)}
+.video-frame:fullscreen .motion-kicker{font-size:11px}
+.video-frame:fullscreen .motion-chapter{font-size:10px}
+.video-frame:fullscreen .motion-detail{font-size:13px}
+@media(max-width:720px){.motion-overlay{inset:auto;padding:16px;min-height:178px;gap:10px}.motion-title{font-size:21px}.motion-chapter{font-size:9px}.motion-kicker{font-size:9px;letter-spacing:.07em}.motion-detail{font-size:11px}.motion-title-block{padding-left:10px}}
+@media(max-height:500px){.video-frame:fullscreen .motion-overlay{min-height:100px;padding:8px 20px;gap:4px}.video-frame:fullscreen .motion-title{font-size:21px}.video-frame:fullscreen .motion-detail{display:none}}
