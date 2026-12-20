@@ -98,7 +98,8 @@
       </div>
       <h3>Project roadmap</h3>
       <ol class="portfolio-roadmap">
-<li><strong>Verified · GCP 01</strong> · <a href="#gcp-lab-01">Two Secret Manager access checks passed in Python</a>.</li>
+<li><strong>Verified · GCP 02</strong> · <a href="#gcp-lab-02">A Python detector flagged one denied secret read</a>.</li>
+<li><strong>Verified &middot; GCP 01</strong> &middot; <a href="#gcp-lab-01">Two Secret Manager access checks passed in Python</a>.</li>
         <li><strong>Verified &middot; 500-01 and 500-02</strong> &middot; Key Vault and private data access. <a href="architecture.html#sql-reader">See the Python SQL reader results</a>.</li>
         <li><strong>In progress &middot; 500-03</strong> &middot; Repeat the Bastion sign-in and expiry tests and match them to Azure activity logs.</li>
         <li><strong>Next &middot; 500-04 and 500-05</strong> &middot; Test AI agent access limits, then detect configuration changes with Defender for Cloud and Sentinel.</li>
@@ -147,8 +148,14 @@
 
     <section class="section container" id="work" aria-labelledby="work-heading">
       <div class="section-heading"><div><p class="eyebrow">02 / SELECTED WORK</p><h2 id="work-heading">The evidence behind<br>the architecture.</h2></div><p>Identity walkthroughs and security tests in Azure and Google Cloud support the flagship. Design outlines and planned assessments stay clearly labeled.</p></div>
-      <div class="filter-row"><div class="filters" role="group" aria-label="Filter projects"><button class="filter active" data-filter="all" aria-pressed="true">All projects <span>8</span></button><button class="filter" data-filter="identity" aria-pressed="false">Identity & access</button><button class="filter" data-filter="governance" aria-pressed="false">Governance</button><button class="filter" data-filter="operations" aria-pressed="false">Security operations</button></div><span class="result-count" id="result-count" aria-live="polite">8 projects</span></div>
+      <div class="filter-row"><div class="filters" role="group" aria-label="Filter projects"><button class="filter active" data-filter="all" aria-pressed="true">All projects <span>9</span></button><button class="filter" data-filter="identity" aria-pressed="false">Identity & access</button><button class="filter" data-filter="governance" aria-pressed="false">Governance</button><button class="filter" data-filter="operations" aria-pressed="false">Security operations</button></div><span class="result-count" id="result-count" aria-live="polite">9 projects</span></div>
       <div class="project-grid">
+<article class="project compact" data-category="operations" id="gcp-lab-02">
+<div class="project-top"><span class="project-number">GCP 02</span><span class="status documented">2 events &middot; 1 alert</span></div>
+<div class="project-body"><p class="eyebrow">GOOGLE CLOUD &middot; AUDIT LOGS &middot; PYTHON</p><h3>Who tried to read the secret?</h3>
+<p>I traced two requests a second apart to separate service accounts and checked each decision against the lab permissions.</p>
+<div class="track-proof"><p><strong>04:02:40 UTC</strong> The reader succeeded.</p><p><strong>04:02:41 UTC</strong> Python flagged the denied read.</p></div>
+<a class="project-link" href="architecture.html#gcp-lab-02">Follow the investigation &rarr;</a></div></article>
 <article class="project compact" data-category="identity" id="gcp-lab-01">
 <div class="project-top"><span class="project-number">GCP 01</span><span class="status documented">2/2 checks passed</span></div>
 <div class="project-body"><p class="eyebrow">GOOGLE CLOUD · IAM · PYTHON</p><h3>Who can read a secret?</h3>

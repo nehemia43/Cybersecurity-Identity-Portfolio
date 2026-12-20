@@ -69,6 +69,12 @@
 <div><h3>Diagnosing the first failure</h3><p>Google initially blocked my attempt to assume the reader identity. I granted my operator account two hours of impersonation access on each lab account and repeated the test.</p></div>
 <div><h3>Checking the reason</h3><p>Python confirmed the reader succeeded. The second request failed specifically on secretmanager.versions.access. A token error would fail the test.</p></div></div>
 <p><a href="https://github.com/nehemia43/Cybersecurity-Identity-Portfolio/tree/main/secure-multicloud-platform/gcp-lab-01">Read the lab on GitHub ↗</a> · <a href="https://github.com/nehemia43/Cybersecurity-Identity-Portfolio/blob/main/secure-multicloud-platform/gcp-lab-01/gcp_security_test.py">Python script ↗</a> · <a href="https://github.com/nehemia43/Cybersecurity-Identity-Portfolio/blob/main/secure-multicloud-platform/gcp-lab-01/gcp_lab01_results.txt">Test results ↗</a></p>
+<h3 id="gcp-lab-02">GCP Lab 02 &middot; Investigating a denied secret read</h3>
+<p>December 20, 2026 UTC &middot; Two requests to the same secret, one expected alert.</p>
+<div class="evidence-results"><div><h3>Find both requests</h3><p>I enabled Data Read logging for Secret Manager. Removing the error filter revealed a successful read one second before the denial.</p></div>
+<div><h3>Check the identities</h3><p>At 04:02:40, lab-secret-reader had the required permission. At 04:02:41, Secret Manager returned code 7 for lab-secret-denied.</p></div>
+<div><h3>Explain the alert</h3><p>Python flagged the second request. It matched my deliberate access test, so I classified it as an expected denial. No events needed further review.</p></div></div>
+<p><a href="https://github.com/nehemia43/Cybersecurity-Identity-Portfolio/tree/main/secure-multicloud-platform/gcp-lab-02">Read the investigation &nearr;</a> &middot; <a href="https://github.com/nehemia43/Cybersecurity-Identity-Portfolio/blob/main/secure-multicloud-platform/gcp-lab-02/gcp_audit_detector.py">Python detector &nearr;</a> &middot; <a href="https://github.com/nehemia43/Cybersecurity-Identity-Portfolio/blob/main/secure-multicloud-platform/gcp-lab-02/gcp_lab02_security_report.txt">Security report &nearr;</a></p>
 <h3>Planned extensions</h3><p>Cloud Run integration and rotation testing remain open.</p>
 <ol class="evidence-results dp800-projects">
 <li><h3>Workload identity and secrets rotation</h3><p>Give one Cloud Run identity access to a test secret.</p><p><strong>Acceptance test</strong> · Verify a second identity is denied. Test credential overlap, cutover, and rollback.</p></li>
