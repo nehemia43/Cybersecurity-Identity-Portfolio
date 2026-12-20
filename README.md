@@ -2,6 +2,8 @@
 
 Welcome to my master portfolio. This repository serves as a technical proof-of-concept for enterprise-grade Identity Security, showcasing **50 hands-on labs** and **10 GRC-focused projects** across the three core pillars: **IGA, AM, and PAM**.
 
+**[GCP Lab 03 | Secret Manager email alerts](secure-multicloud-platform/gcp-lab-03/)** | Monitoring opened a warning about 30 seconds after a denied read. [View the incident](https://nehemia43.github.io/Cybersecurity-Identity-Portfolio/architecture.html#gcp-lab-03)
+
 **[GCP Lab 02 | Secret Manager audit investigation](secure-multicloud-platform/gcp-lab-02/)** | Python flagged one expected denial across two reads. [View the investigation](https://nehemia43.github.io/Cybersecurity-Identity-Portfolio/architecture.html#gcp-lab-02)
 
 **[GCP Lab 01 · Secret Manager access tests](secure-multicloud-platform/gcp-lab-01/)** · Python verified the expected allow and deny results for two service accounts. [View portfolio](https://nehemia43.github.io/Cybersecurity-Identity-Portfolio/)
