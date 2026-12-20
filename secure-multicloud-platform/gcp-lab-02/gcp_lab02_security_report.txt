@@ -1,0 +1,19 @@
+=== GCP SECURITY LAB 02 ===
+Secret Manager Access Detection
+
+Timestamp: 2026-12-20T04:02:40.168009319Z
+Account: lab-secret-reader
+Target: lab-test-secret
+[INFO] ACCESS ALLOWED
+----------------------------------------
+Timestamp: 2026-12-20T04:02:41.385413663Z
+Account: lab-secret-denied
+Target: lab-test-secret
+[ALERT] ACCESS DENIED
+----------------------------------------
+=== SECURITY REPORT ===
+Total events: 2
+Successful access: 1
+Denied access: 1
+Needs review: 0
+SECURITY ALERT: Denied access detected
