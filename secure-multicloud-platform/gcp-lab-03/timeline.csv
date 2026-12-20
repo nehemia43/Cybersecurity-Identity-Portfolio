@@ -1,0 +1,6 @@
+timestamp_utc,source,observation
+2026-12-20T04:58:18Z,Cloud Shell,First test started and failed at impersonation
+2026-12-20T05:02:15Z,Cloud Shell,Retry started
+2026-12-20T05:02:16.097Z,Cloud Audit Logs,Secret Manager denied the test read
+2026-12-20T05:02:46Z,Cloud Monitoring,Warning opened
+2026-12-20T05:11:55Z,Cloud Shell,Verified no direct bindings on lab-secret-denied

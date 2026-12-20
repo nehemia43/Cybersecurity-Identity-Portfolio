@@ -1,0 +1,5 @@
+protoPayload.serviceName="secretmanager.googleapis.com"
+protoPayload.methodName="google.cloud.secretmanager.v1.SecretManagerService.AccessSecretVersion"
+protoPayload.resourceName:"/secrets/lab-test-secret/versions/"
+protoPayload.status.code=7
+severity>=DEFAULT
