@@ -1,0 +1,167 @@
+[
+  {
+    "src": "assets/sc300-slides/000-opening.jpg",
+    "title": "Opening",
+    "number": 1
+  },
+  {
+    "src": "assets/sc300-slides/001-lab-01-title.jpg",
+    "title": "Lab 01 Title",
+    "number": 2
+  },
+  {
+    "src": "assets/sc300-slides/002-lab-01-01.jpg",
+    "title": "Lab 01 01",
+    "number": 3
+  },
+  {
+    "src": "assets/sc300-slides/003-lab-01-02.jpg",
+    "title": "Lab 01 02",
+    "number": 4
+  },
+  {
+    "src": "assets/sc300-slides/004-lab-02-title.jpg",
+    "title": "Lab 02 Title",
+    "number": 5
+  },
+  {
+    "src": "assets/sc300-slides/005-lab-02-01.jpg",
+    "title": "Lab 02 01",
+    "number": 6
+  },
+  {
+    "src": "assets/sc300-slides/006-lab-02-02.jpg",
+    "title": "Lab 02 02",
+    "number": 7
+  },
+  {
+    "src": "assets/sc300-slides/007-lab-03-title.jpg",
+    "title": "Lab 03 Title",
+    "number": 8
+  },
+  {
+    "src": "assets/sc300-slides/008-lab-03-01.jpg",
+    "title": "Lab 03 01",
+    "number": 9
+  },
+  {
+    "src": "assets/sc300-slides/009-lab-03-02.jpg",
+    "title": "Lab 03 02",
+    "number": 10
+  },
+  {
+    "src": "assets/sc300-slides/010-lab-04-title.jpg",
+    "title": "Lab 04 Title",
+    "number": 11
+  },
+  {
+    "src": "assets/sc300-slides/011-lab-04-01.jpg",
+    "title": "Lab 04 01",
+    "number": 12
+  },
+  {
+    "src": "assets/sc300-slides/012-lab-05-title.jpg",
+    "title": "Lab 05 Title",
+    "number": 13
+  },
+  {
+    "src": "assets/sc300-slides/013-lab-05-01.jpg",
+    "title": "Lab 05 01",
+    "number": 14
+  },
+  {
+    "src": "assets/sc300-slides/014-lab-05-02.jpg",
+    "title": "Lab 05 02",
+    "number": 15
+  },
+  {
+    "src": "assets/sc300-slides/015-lab-05-03.jpg",
+    "title": "Lab 05 03",
+    "number": 16
+  },
+  {
+    "src": "assets/sc300-slides/016-lab-05-04.jpg",
+    "title": "Lab 05 04",
+    "number": 17
+  },
+  {
+    "src": "assets/sc300-slides/017-lab-06-title.jpg",
+    "title": "Lab 06 Title",
+    "number": 18
+  },
+  {
+    "src": "assets/sc300-slides/018-lab-06-01.jpg",
+    "title": "Lab 06 01",
+    "number": 19
+  },
+  {
+    "src": "assets/sc300-slides/019-lab-06-02.jpg",
+    "title": "Lab 06 02",
+    "number": 20
+  },
+  {
+    "src": "assets/sc300-slides/020-lab-06-03.jpg",
+    "title": "Lab 06 03",
+    "number": 21
+  },
+  {
+    "src": "assets/sc300-slides/021-lab-06-04.jpg",
+    "title": "Lab 06 04",
+    "number": 22
+  },
+  {
+    "src": "assets/sc300-slides/022-lab-07-title.jpg",
+    "title": "Lab 07 Title",
+    "number": 23
+  },
+  {
+    "src": "assets/sc300-slides/023-lab-07-01.jpg",
+    "title": "Lab 07 01",
+    "number": 24
+  },
+  {
+    "src": "assets/sc300-slides/024-lab-07-02.jpg",
+    "title": "Lab 07 02",
+    "number": 25
+  },
+  {
+    "src": "assets/sc300-slides/025-lab-07-03.jpg",
+    "title": "Lab 07 03",
+    "number": 26
+  },
+  {
+    "src": "assets/sc300-slides/026-lab-07-04.jpg",
+    "title": "Lab 07 04",
+    "number": 27
+  },
+  {
+    "src": "assets/sc300-slides/027-lab-08-title.jpg",
+    "title": "Lab 08 Title",
+    "number": 28
+  },
+  {
+    "src": "assets/sc300-slides/028-lab-08-01.jpg",
+    "title": "Lab 08 01",
+    "number": 29
+  },
+  {
+    "src": "assets/sc300-slides/029-lab-08-02.jpg",
+    "title": "Lab 08 02",
+    "number": 30
+  },
+  {
+    "src": "assets/sc300-slides/030-lab-08-03.jpg",
+    "title": "Lab 08 03",
+    "number": 31
+  },
+  {
+    "src": "assets/sc300-slides/031-lab-08-04.jpg",
+    "title": "Lab 08 04",
+    "number": 32
+  },
+  {
+    "src": "assets/sc300-slides/032-closing.jpg",
+    "title": "Closing",
+    "number": 33
+  }
+]
