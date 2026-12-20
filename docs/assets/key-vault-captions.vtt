@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.284
+Hi. I'm Nehemia Shury. In this Azure lab. I tested how a workload can
+
+2
+00:00:05.284 --> 00:00:10.568
+retrieve a secret using its managed identity through a private endpoint. I verified successful
+
+3
+00:00:10.568 --> 00:00:15.852
+access. removed the read role to observe a denial. and restored the role to
+
+4
+00:00:15.852 --> 00:00:21.136
+confirm recovery.
+
+5
+00:00:21.136 --> 00:00:26.390
+The virtual machine is in North Central US. while the Key Vault remains in
+
+6
+00:00:26.390 --> 00:00:31.644
+West US. A private endpoint in the VM's network connects the two. Private DNS
+
+7
+00:00:31.644 --> 00:00:36.898
+selects that endpoint. and Azure role-based access control determines whether the VM's identity can
+
+8
+00:00:36.898 --> 00:00:42.152
+read the secret.
+
+9
+00:00:42.152 --> 00:00:47.529
+I tested DNS from inside the virtual machine using Run Command. The hostname confirms
+
+10
+00:00:47.529 --> 00:00:52.905
+the test ran on the workload. and the vault resolves to the private endpoint.
+
+11
+00:00:52.905 --> 00:00:58.282
+A separate Cloud Shell lookup returned public addresses. which was not evidence of the
+
+12
+00:00:58.282 --> 00:01:03.658
+VM's DNS configuration.
+
+13
+00:01:03.658 --> 00:01:09.191
+The VM has a system-assigned managed identity. I assigned Key Vault Secrets User at
+
+14
+00:01:09.191 --> 00:01:14.724
+the vault scope. I temporarily used Secrets Officer to create one random demonstration secret.
+
+15
+00:01:14.724 --> 00:01:20.256
+then removed that write-capable role. Tokens and secret values were omitted from all test
+
+16
+00:01:20.256 --> 00:01:25.789
+output.
+
+17
+00:01:25.789 --> 00:01:30.943
+With Secrets User assigned. the VM requested a token for Key Vault and retrieved
+
+18
+00:01:30.943 --> 00:01:36.097
+the demonstration secret. The response was HTTP two hundred. and the script confirmed that
+
+19
+00:01:36.097 --> 00:01:41.251
+a value was returned. The output shows the result without revealing the secret or
+
+20
+00:01:41.251 --> 00:01:46.405
+the token.
+
+21
+00:01:46.405 --> 00:01:52.401
+I then removed the same VM's Secrets User assignment and repeated the same retrieval
+
+22
+00:01:52.401 --> 00:01:58.398
+request. This time. the service returned HTTP four hundred three. Forbidden. The role change
+
+23
+00:01:58.398 --> 00:02:04.394
+and repeatable test support an authorization boundary; I did not treat every possible forbidden
+
+24
+00:02:04.394 --> 00:02:10.390
+response as an RBAC failure.
+
+25
+00:02:10.390 --> 00:02:15.584
+After restoring Secrets User. I ran the request again and received HTTP two hundred
+
+26
+00:02:15.584 --> 00:02:20.777
+and success. This completes the allow. deny. and restore sequence using the same workload.
+
+27
+00:02:20.777 --> 00:02:25.971
+It provides stronger evidence than simply showing that a role assignment exists in the
+
+28
+00:02:25.971 --> 00:02:31.164
+portal.
+
+29
+00:02:31.164 --> 00:02:37.712
+After testing. I stopped and deallocated the virtual machine to stop its compute usage.
+
+30
+00:02:37.712 --> 00:02:44.260
+Disks. private endpoints. the public IP. DNS zones. and Key Vault remain deployed. Deallocation
+
+31
+00:02:44.260 --> 00:02:50.807
+is a cost-control step. and full cleanup is still pending. A separate public-network denial
+
+32
+00:02:50.807 --> 00:02:57.355
+test was not completed.
+
+33
+00:02:57.355 --> 00:03:03.871
+This lab demonstrates private DNS resolution. managed-identity authentication. scoped secret retrieval. and the effect
+
+34
+00:03:03.871 --> 00:03:10.388
+of removing and restoring access. My next lab applies these principles to private Azure
+
+35
+00:03:10.388 --> 00:03:16.904
+data services. The focus stays the same: a clear requirement. a narrow access boundary.
+
+36
+00:03:16.904 --> 00:03:23.421
+and observable evidence.

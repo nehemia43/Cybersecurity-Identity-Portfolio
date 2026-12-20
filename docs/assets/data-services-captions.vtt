@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.200
+Hi, I'm Nehemia Shury. In this lab, I protected Azure Blob Storage and an
+
+00:00:06.200 --> 00:00:12.400
+Azure SQL database using private endpoints, managed identity, and narrow permissions. I tested successful
+
+00:00:12.400 --> 00:00:18.600
+reads, blocked writes, secure transport, and requests from outside the private network. I'll show
+
+00:00:18.600 --> 00:00:24.800
+you what worked, one identity-mapping issue I corrected, and the evidence behind the results.
+
+00:00:24.800 --> 00:00:31.000
+Let's jump into the lab.
+
+00:00:31.000 --> 00:00:37.500
+The virtual machine and Blob Storage are in North Central US. The SQL database
+
+00:00:37.500 --> 00:00:44.000
+is in West US because my subscription couldn't create a SQL server in North
+
+00:00:44.000 --> 00:00:50.500
+Central US. Both services have private endpoints in the VM's network. Private DNS selects
+
+00:00:50.500 --> 00:00:57.000
+those endpoints, while each service applies its own permissions.
+
+00:00:57.000 --> 00:01:03.000
+First, I verified the Blob hostname from inside the virtual machine. It resolves to
+
+00:01:03.000 --> 00:01:09.000
+the private endpoint. I used the normal storage hostname rather than hard-coding the endpoint
+
+00:01:09.000 --> 00:01:15.000
+address. This confirms name resolution for the workload, before I test whether its identity
+
+00:01:15.000 --> 00:01:21.000
+can actually read data.
+
+00:01:21.000 --> 00:01:27.500
+I created a disposable file using temporary Contributor access, then reduced the VM to
+
+00:01:27.500 --> 00:01:34.000
+Storage Blob Data Reader at the container scope. The private read returned HTTP two
+
+00:01:34.000 --> 00:01:40.500
+hundred, and the content check passed. Uploading a new file returned four hundred three
+
+00:01:40.500 --> 00:01:47.000
+with Authorization Permission Mismatch, confirming the read-only boundary.
+
+00:01:47.000 --> 00:01:52.500
+Next, I tested insecure HTTP from the VM without sending credentials. Storage rejected the
+
+00:01:52.500 --> 00:01:58.000
+request with HTTP four hundred and Account Requires HTTPS. That specific error identifies the
+
+00:01:58.000 --> 00:02:03.500
+transport requirement. I kept this separate from the denied upload, which failed because of
+
+00:02:03.500 --> 00:02:09.000
+permissions.
+
+00:02:09.000 --> 00:02:16.000
+From Cloud Shell, the storage hostname resolved to a public address. I temporarily gave
+
+00:02:16.000 --> 00:02:23.000
+my user read permission, and the authenticated request was rejected. Azure CLI flagged possible
+
+00:02:23.000 --> 00:02:30.000
+network rules, and the direct request returned Authorization Failure. These results are consistent with
+
+00:02:30.000 --> 00:02:37.000
+public access being disabled; that error alone does not identify the cause conclusively.
+
+00:02:37.000 --> 00:02:43.000
+For SQL, I disabled public network access and approved the private endpoint. Inside the
+
+00:02:43.000 --> 00:02:49.000
+VM, the server hostname resolved to the SQL endpoint, and a connection to port
+
+00:02:49.000 --> 00:02:55.000
+fourteen thirty-three succeeded. This verifies the network path. It does not by itself prove
+
+00:02:55.000 --> 00:03:01.000
+SQL login or table permissions.
+
+00:03:01.000 --> 00:03:07.500
+The initial managed-identity login failed. I then provisioned a database user, but the login
+
+00:03:07.500 --> 00:03:14.000
+still failed because the setup used the identity's object ID. For this user-creation method,
+
+00:03:14.000 --> 00:03:20.500
+a managed identity needs its client ID. I corrected the mapping and kept the
+
+00:03:20.500 --> 00:03:27.000
+permission grant limited to SELECT on one demonstration table.
+
+00:03:27.000 --> 00:03:33.000
+After the repair, the VM logged in as its own database user and read
+
+00:03:33.000 --> 00:03:39.000
+the demonstration row successfully. An INSERT was rejected with SQL error two hundred twenty-nine.
+
+00:03:39.000 --> 00:03:45.000
+The connection required encryption and certificate validation. The output records the outcomes without displaying
+
+00:03:45.000 --> 00:03:51.000
+access tokens or table contents.
+
+00:03:51.000 --> 00:03:57.000
+Finally, I connected from Cloud Shell using the SQL client and Microsoft Entra authentication.
+
+00:03:57.000 --> 00:04:03.000
+SQL explicitly rejected the connection because Deny Public Network Access was set to Yes.
+
+00:04:03.000 --> 00:04:09.000
+This is direct evidence of the network restriction, separate from the earlier login failure
+
+00:04:09.000 --> 00:04:15.000
+and the table-level INSERT denial.
+
+00:04:15.000 --> 00:04:21.500
+After testing, I removed the temporary Storage permissions and deallocated the VM. The VM
+
+00:04:21.500 --> 00:04:28.000
+retains container read access, and its SQL user has SELECT on the demonstration table.
+
+00:04:28.000 --> 00:04:34.500
+Other resources remain deployed and can incur charges. SQL has a one-hour auto-pause setting,
+
+00:04:34.500 --> 00:04:41.000
+but this screenshot only confirms the VM's stopped status.
+
+00:04:41.000 --> 00:04:48.000
+This lab demonstrates private connectivity and narrow data access across Blob Storage and SQL.
+
+00:04:48.000 --> 00:04:55.000
+My takeaway is to separate network, identity, permission, and transport tests. A successful connection
+
+00:04:55.000 --> 00:05:02.000
+is only part of the story. The strongest evidence explains both what the workload
+
+00:05:02.000 --> 00:05:09.000
+can do and what it is prevented from doing. Thanks for watching.
