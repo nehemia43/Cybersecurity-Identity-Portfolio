@@ -2,7 +2,9 @@
 
 Enterprise-style lab architecture by Nehemia F. Shury. This is a fictional internal document/reporting platform using disposable data, not a production deployment.
 
-Status: integrated platform in progress. Existing Azure identity and private-data lab components have recorded tests. The GCP Secret Manager test passed both checks. Python detected the expected denied read. Application integration, continuous monitoring and Terraform remain planned. Google Cloud Professional Cloud Security Engineer is a study track, not an earned certification.
+Status: integrated platform in progress. Existing Azure identity and private-data lab components have recorded tests. The GCP Secret Manager test passed both checks. Python detected the expected denied read. Cloud Monitoring sent an email for a fresh denial. Application integration and Terraform remain planned. Google Cloud Professional Cloud Security Engineer is a study track, not an earned certification.
+
+[GCP Lab 03 | Automated email alerts](gcp-lab-03/) - Warning received, investigated and closed
 
 [GCP Lab 02 | Audit logging and Python detection](gcp-lab-02/) - One allowed read and one expected denial
 
