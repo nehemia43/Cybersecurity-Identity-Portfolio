@@ -1,0 +1,15 @@
+=== GCP SECURITY LAB 01 ===
+Testing least privilege
+
+Account: lab-secret-reader
+Expected: ALLOWED
+Actual: ALLOWED
+Result: PASS
+
+Account: lab-secret-denied
+Expected: DENIED
+Actual: DENIED
+Result: PASS
+
+Security tests passed: 2/2
+LEAST PRIVILEGE VERIFIED
