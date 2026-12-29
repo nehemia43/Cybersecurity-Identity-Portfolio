@@ -24,8 +24,8 @@ The [failed authentication step](https://github.com/nehemia43/Cybersecurity-Iden
 
 Both branches used the same commit. This comparison tests the branch condition for this repository. It does not independently test the owner or repository checks, or restrict access to a single workflow on main.
 
-## Cleanup checklist
+## IAM cleanup verified
 
-After testing, remove the lab’s two IAM grants, disable the dedicated pool and remove the unchanged test branch. Verify both resource policies and the pool state. Keep the shared secret and previous lab resources intact. Cleanup verification is pending.
+On December 29, 2026 at 05:51 UTC, I verified removal of Secret Manager Secret Accessor for the lab reader on the test secret and Workload Identity User for the repository on the service account. Both resource policies returned only an etag and version. This check covers direct bindings. The pool and test branch remain in place.
 
 [View the portfolio case study](https://nehemia43.github.io/Cybersecurity-Identity-Portfolio/architecture.html#gcp-lab-04)
