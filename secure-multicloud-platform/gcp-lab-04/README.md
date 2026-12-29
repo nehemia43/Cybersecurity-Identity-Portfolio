@@ -26,6 +26,6 @@ Both branches used the same commit. This comparison tests the branch condition f
 
 ## IAM cleanup verified
 
-On December 29, 2026 at 05:51 UTC, I verified removal of Secret Manager Secret Accessor for the lab reader on the test secret and Workload Identity User for the repository on the service account. Both resource policies returned only an etag and version. This check covers direct bindings. The pool and test branch remain in place.
+On December 29, 2026 at 05:51 UTC, I verified removal of Secret Manager Secret Accessor for the lab reader on the test secret and Workload Identity User for the repository on the service account. Both resource policies returned only an etag and version. This check covers direct bindings. I then disabled the dedicated workload identity pool and confirmed `disabled: true`. I deleted `unauthorized-test` after verifying its commits were already on `main`. The workflow and run history remain available for review.
 
 [View the portfolio case study](https://nehemia43.github.io/Cybersecurity-Identity-Portfolio/architecture.html#gcp-lab-04)
