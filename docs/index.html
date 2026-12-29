@@ -26,7 +26,7 @@
     <div class="container nav-wrap">
       <a class="brand" href="#home" aria-label="Nehemia Shury home"><span class="monogram">NS<span>.</span></span><span class="brand-name">NEHEMIA SHURY<span>IDENTITY & CLOUD SECURITY ENGINEER</span></span></a>
       <button class="menu-button" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button>
-      <nav id="navigation" aria-label="Main navigation"><a href="#flagship">Architecture</a><a href="#experience">Experience</a><a href="#work">Selected work</a><a href='videos.html'>Videos</a><a href="#credentials">Credentials</a><a href="#about">About</a><a class="nav-contact" href="#contact">Let’s connect <span aria-hidden="true">↗</span></a></nav>
+      <nav id="navigation" aria-label="Main navigation"><a href="#flagship">Architecture</a><a href="#experience">Experience</a><a href="#work">Selected work</a><a href='videos.html'>Lab videos</a><a href="#credentials">Credentials</a><a href="#about">About</a><a class="nav-contact" href="#contact">Let’s connect <span aria-hidden="true">↗</span></a></nav>
     </div>
   </header>
   <main id="main">
@@ -35,7 +35,7 @@
         <p class="eyebrow"><span class="dot"></span> IAM Professional | Okta | Entra ID | CyberArk PAM</p>
         <h1 id="hero-heading">Identity and cloud security<br><span>with tested controls.</span></h1>
         <p class="hero-description">I’m Nehemia F. Shury. I bring enterprise IAM experience to hands-on Azure security labs. Explore how I tested least-privilege access to secrets and private data, and time-limited SSH for administrators.</p>
-        <div class="actions"><a class="button primary" href="#flagship">Explore the flagship <span aria-hidden="true">↗</span></a><a class="button subtle" href="#azure-evidence">View Azure lab results <span aria-hidden="true">↗</span></a><a class="button subtle resume-link" hidden>Download résumé ↓</a></div>
+        <div class="actions"><a class="button primary" href="#flagship">Explore the flagship <span aria-hidden="true">↗</span></a><a class="button subtle" href="videos.html">Watch lab videos <span aria-hidden="true">▶</span></a><a class="button subtle" href="#azure-evidence">View Azure lab results <span aria-hidden="true">↗</span></a><a class="button subtle resume-link" hidden>Download résumé ↓</a></div>
         <div class="hero-foot"><span>IDENTITY & ACCESS</span><span>CLOUD SECURITY</span><span>GOVERNANCE</span></div>
       </div>
       <div class="architecture iam-engine" aria-label="Interactive three-dimensional IAM access decision model">
@@ -157,25 +157,25 @@
 <div class="project-body"><p class="eyebrow">GOOGLE CLOUD &middot; GITHUB ACTIONS</p><h3>Can a branch read a secret?</h3>
 <p>I tested the same workflow on two branches using Workload Identity Federation. Neither run needed a stored service account key.</p>
 <div class="track-proof"><p><strong>main</strong> Read the test secret.</p><p><strong>unauthorized-test</strong> Blocked at sign-in.</p></div>
-<a class="project-link" href="gcp-lab-04.html">View 25 screenshots &rarr;</a> <a class="project-link" href="architecture.html#gcp-lab-04">Compare the two runs &rarr;</a></div></article>
+<a class="project-link" href="gcp-lab-04.html">View 25 screenshots &rarr;</a> <a class="project-link" href="architecture.html#gcp-lab-04">Compare the two runs &rarr;</a><p><a class="project-link" href="videos.html#gcp-04">▶ Watch 24s summary</a></p></div></article>
 <article class="project compact" data-category="operations" id="gcp-lab-03">
 <div class="project-top"><span class="project-number">GCP 03</span><span class="status documented">Incident closed</span></div>
 <div class="project-body"><p class="eyebrow">GOOGLE CLOUD &middot; MONITORING</p><h3>How quickly did the alert fire?</h3>
 <p>I built a log-based alert for denied secret reads, verified email delivery and traced the warning to the test identity.</p>
 <div class="track-proof"><p><strong>30 seconds</strong> From denied read to open warning.</p><p><strong>6 min 37 sec</strong> From opening to closure.</p></div>
-<a class="project-link" href="architecture.html#gcp-lab-03">Review the incident timeline &rarr;</a></div></article>
+<a class="project-link" href="architecture.html#gcp-lab-03">Review the incident timeline &rarr;</a><p><a class="project-link" href="videos.html#gcp-03">▶ Watch 24s summary</a></p></div></article>
 <article class="project compact" data-category="operations" id="gcp-lab-02">
 <div class="project-top"><span class="project-number">GCP 02</span><span class="status documented">2 events &middot; 1 alert</span></div>
 <div class="project-body"><p class="eyebrow">GOOGLE CLOUD &middot; AUDIT LOGS &middot; PYTHON</p><h3>Who tried to read the secret?</h3>
 <p>I traced two requests a second apart to separate service accounts and checked each decision against the lab permissions.</p>
 <div class="track-proof"><p><strong>04:02:40 UTC</strong> The reader succeeded.</p><p><strong>04:02:41 UTC</strong> Python flagged the denied read.</p></div>
-<a class="project-link" href="architecture.html#gcp-lab-02">Follow the investigation &rarr;</a></div></article>
+<a class="project-link" href="architecture.html#gcp-lab-02">Follow the investigation &rarr;</a><p><a class="project-link" href="videos.html#gcp-02">▶ Watch 24s summary</a></p></div></article>
 <article class="project compact" data-category="identity" id="gcp-lab-01">
 <div class="project-top"><span class="project-number">GCP 01</span><span class="status documented">2/2 checks passed</span></div>
 <div class="project-body"><p class="eyebrow">GOOGLE CLOUD · IAM · PYTHON</p><h3>Who can read a secret?</h3>
 <p>I tested the same Secret Manager value under two service accounts. Python checked both responses without printing the secret.</p>
 <div class="track-proof"><p><strong>ALLOW</strong> The reader retrieved the test value.</p><p><strong>DENY</strong> Secret Manager blocked the second identity.</p></div>
-<a class="project-link" href="architecture.html#gcp-security-projects">See how I verified access ↗</a></div></article>
+<a class="project-link" href="architecture.html#gcp-security-projects">See how I verified access ↗</a><p><a class="project-link" href="videos.html#gcp-01">▶ Watch 24s summary</a></p></div></article>
         <article class="project featured" data-category="identity">
           <div class="project-top"><span class="project-number">01</span><span class="status documented">Completed lab · Walkthrough available</span></div>
           <div class="lab-card-video"><video id="lab-card-player" controls playsinline preload="metadata" aria-label="IAM LDAP lab walkthrough"><source src="assets/lldap-walkthrough.mp4" type="video/mp4">Your browser does not support this video.</video><button type="button" id="play-lab-card" class="button primary">▶ Watch my Lab 1 video <span>1:24</span></button></div>
