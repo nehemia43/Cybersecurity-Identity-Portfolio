@@ -1,0 +1,65 @@
+name: GCP Lab 04 - Workload Identity Federation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  security-test:
+    name: Test Keyless Google Cloud Access
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v3
+        with:
+          project_id: project-c4b30114-7468-429b-848
+          workload_identity_provider: projects/34593293041/locations/global/workloadIdentityPools/github-security-lab/providers/github-actions
+          service_account: github-lab-reader@project-c4b30114-7468-429b-848.iam.gserviceaccount.com
+
+      - name: Set up Google Cloud CLI
+        uses: google-github-actions/setup-gcloud@v3
+
+      - name: Verify authenticated identity
+        run: |
+          echo "=== GCP LAB 04 ==="
+          echo "Checking authenticated identity"
+          gcloud auth list --filter=status:ACTIVE \
+            --format="value(account)"
+
+      - name: Test Secret Manager access
+        run: |
+          echo "Testing authorized secret access"
+
+          if gcloud secrets versions access latest \
+            --secret="lab-test-secret" \
+            --project="project-c4b30114-7468-429b-848" \
+            > /dev/null; then
+
+            echo "PASS - Secret access granted"
+            echo "Keyless authentication successful"
+
+          else
+
+            echo "FAIL - Secret access unsuccessful"
+            echo "Investigation required"
+            exit 1
+
+          fi
+
+      - name: Security test summary
+        run: |
+          echo "=== SECURITY REPORT ==="
+          echo "Authentication: PASSED"
+          echo "Secret Manager access: PASSED"
+          echo "Permanent service account key required: NO"
+          echo "Secret value displayed: NO"
