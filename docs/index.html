@@ -98,6 +98,7 @@
       </div>
       <h3>Project roadmap</h3>
       <ol class="portfolio-roadmap">
+<li><strong>Verified &middot; GCP 04</strong> &middot; <a href="#gcp-lab-04">Two branches tested with the same GitHub workflow</a>.</li>
 <li><strong>Verified &middot; GCP 03</strong> &middot; <a href="#gcp-lab-03">A denied read triggered a warning in about 30 seconds</a>.</li>
 <li><strong>Verified · GCP 02</strong> · <a href="#gcp-lab-02">A Python detector flagged one denied secret read</a>.</li>
 <li><strong>Verified &middot; GCP 01</strong> &middot; <a href="#gcp-lab-01">Two Secret Manager access checks passed in Python</a>.</li>
@@ -149,8 +150,14 @@
 
     <section class="section container" id="work" aria-labelledby="work-heading">
       <div class="section-heading"><div><p class="eyebrow">02 / SELECTED WORK</p><h2 id="work-heading">The evidence behind<br>the architecture.</h2></div><p>Identity walkthroughs and security tests in Azure and Google Cloud support the flagship. Design outlines and planned assessments stay clearly labeled.</p></div>
-      <div class="filter-row"><div class="filters" role="group" aria-label="Filter projects"><button class="filter active" data-filter="all" aria-pressed="true">All projects <span>10</span></button><button class="filter" data-filter="identity" aria-pressed="false">Identity & access</button><button class="filter" data-filter="governance" aria-pressed="false">Governance</button><button class="filter" data-filter="operations" aria-pressed="false">Security operations</button></div><span class="result-count" id="result-count" aria-live="polite">10 projects</span></div>
+      <div class="filter-row"><div class="filters" role="group" aria-label="Filter projects"><button class="filter active" data-filter="all" aria-pressed="true">All projects <span>11</span></button><button class="filter" data-filter="identity" aria-pressed="false">Identity & access</button><button class="filter" data-filter="governance" aria-pressed="false">Governance</button><button class="filter" data-filter="operations" aria-pressed="false">Security operations</button></div><span class="result-count" id="result-count" aria-live="polite">11 projects</span></div>
       <div class="project-grid">
+<article class="project compact" data-category="identity" id="gcp-lab-04">
+<div class="project-top"><span class="project-number">GCP 04</span><span class="status documented">2 checks passed</span></div>
+<div class="project-body"><p class="eyebrow">GOOGLE CLOUD &middot; GITHUB ACTIONS</p><h3>Can a branch read a secret?</h3>
+<p>I tested the same workflow on two branches using Workload Identity Federation. Neither run needed a stored service account key.</p>
+<div class="track-proof"><p><strong>main</strong> Read the test secret.</p><p><strong>unauthorized-test</strong> Blocked at sign-in.</p></div>
+<a class="project-link" href="architecture.html#gcp-lab-04">Compare the two runs &rarr;</a></div></article>
 <article class="project compact" data-category="operations" id="gcp-lab-03">
 <div class="project-top"><span class="project-number">GCP 03</span><span class="status documented">Incident closed</span></div>
 <div class="project-body"><p class="eyebrow">GOOGLE CLOUD &middot; MONITORING</p><h3>How quickly did the alert fire?</h3>
