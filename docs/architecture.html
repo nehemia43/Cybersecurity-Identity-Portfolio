@@ -80,6 +80,7 @@
 <div class="evidence-results"><div><h3>Trust rule</h3><p>I configured Workload Identity Federation to check the repository owner ID, repository ID and main branch. The service account had read access to one test secret.</p></div>
 <div><h3>Run #1 &middot; Read allowed</h3><p>At 05:04:13 UTC, the audit log confirmed a data read by github-lab-reader. The workflow discarded the secret value.</p></div>
 <div><h3>Run #3 &middot; Sign-in blocked</h3><p>Google rejected the token from unauthorized-test because it failed the branch condition. GitHub skipped the secret read. That failure was the expected result.</p></div></div>
+<p><a class="button subtle" href="gcp-lab-04.html">View 25 lab screenshots &rarr;</a></p>
 <p><a href="https://github.com/nehemia43/Cybersecurity-Identity-Portfolio/tree/main/secure-multicloud-platform/gcp-lab-04/">Read the lab report &nearr;</a> &middot; <a href="https://github.com/nehemia43/Cybersecurity-Identity-Portfolio/actions/runs/52453487900">Allowed run &nearr;</a> &middot; <a href="https://github.com/nehemia43/Cybersecurity-Identity-Portfolio/actions/runs/52456984314">Blocked run &nearr;</a></p>
 <h3 id="gcp-lab-03">GCP Lab 03 &middot; From denied read to email alert</h3>
 <p>December 20, 2026 UTC &middot; My first test failed during impersonation. I verified the temporary grant and retried. This time the request reached Secret Manager.</p>
